@@ -1,0 +1,180 @@
+{
+ "note": "Downloads made for the open-data fallback build (DECISION_LOG D-006). The files were later deleted when the IMPPAT build was restored (D-011); re-run the fallback fetch to recreate them.",
+ "entries": {
+  "tdc_CYP1A2_veith": {
+   "fetched_at": "2026-12-07T17:19:22+00:00",
+   "file": "data\\raw\\tdc_cyp_inhibition\\CYP1A2_inhibition_veith.tab",
+   "licence": "TDC / Veith et al. 2009 (PubChem AID 1851, public domain data); cite both",
+   "sha256": "a18b335832495d4cfa4ecffccf7cdfa12eb08e84b6703aebcc25564e5f21553e",
+   "source_url": "https://dataverse.harvard.edu/api/access/datafile/4259573"
+  },
+  "tdc_CYP2C19_veith": {
+   "fetched_at": "2026-12-07T17:19:28+00:00",
+   "file": "data\\raw\\tdc_cyp_inhibition\\CYP2C19_inhibition_veith.tab",
+   "licence": "TDC / Veith et al. 2009 (PubChem AID 1851, public domain data); cite both",
+   "sha256": "8cf4c9cde4b7693ab37ceeb66efdcc8b05b8848d33f06255d52ba7e6db754ebc",
+   "source_url": "https://dataverse.harvard.edu/api/access/datafile/4259576"
+  },
+  "tdc_CYP2C9_veith": {
+   "fetched_at": "2026-12-07T17:19:33+00:00",
+   "file": "data\\raw\\tdc_cyp_inhibition\\CYP2C9_inhibition_veith.tab",
+   "licence": "TDC / Veith et al. 2009 (PubChem AID 1851, public domain data); cite both",
+   "sha256": "272bfd9de9899dd978993e23ccfb2a56680912ef6c8d89c0a9eac7f36c1c55c9",
+   "source_url": "https://dataverse.harvard.edu/api/access/datafile/4259577"
+  },
+  "tdc_CYP2D6_veith": {
+   "fetched_at": "2026-12-07T17:19:39+00:00",
+   "file": "data\\raw\\tdc_cyp_inhibition\\CYP2D6_inhibition_veith.tab",
+   "licence": "TDC / Veith et al. 2009 (PubChem AID 1851, public domain data); cite both",
+   "sha256": "1b50a2f02a6d9c02d29fd9e3684d661f64bfe8afb1fea09e5ffb3d54174c411b",
+   "source_url": "https://dataverse.harvard.edu/api/access/datafile/4259580"
+  },
+  "tdc_CYP3A4_veith": {
+   "fetched_at": "2026-12-07T17:19:45+00:00",
+   "file": "data\\raw\\tdc_cyp_inhibition\\CYP3A4_inhibition_veith.tab",
+   "licence": "TDC / Veith et al. 2009 (PubChem AID 1851, public domain data); cite both",
+   "sha256": "4c85a4cea9ffadd36fdd188f96b866d1d8db5d333a6d423172cf4363a585565a",
+   "source_url": "https://dataverse.harvard.edu/api/access/datafile/4259582"
+  },
+  "wikidata_Allium sativum": {
+   "fetched_at": "2026-12-07T17:15:33+00:00",
+   "file": "data\\raw\\opendata\\wikidata\\allium_sativum.json",
+   "licence": "Wikidata CC0 1.0",
+   "sha256": "ef7ac66d925b9003cc932be106c32be4704058623a4a8c3ab7e6b3734a484322",
+   "source_url": "https://query.wikidata.org/sparql?query=<found-in-taxon for Allium sativum>"
+  },
+  "wikidata_Andrographis paniculata": {
+   "fetched_at": "2026-12-07T17:18:12+00:00",
+   "file": "data\\raw\\opendata\\wikidata\\andrographis_paniculata.json",
+   "licence": "Wikidata CC0 1.0",
+   "sha256": "b668895edb12116edb9b256b349a9fb515ee4cb13629ee1e34f819f7ecb7a582",
+   "source_url": "https://query.wikidata.org/sparql?query=<found-in-taxon for Andrographis paniculata>"
+  },
+  "wikidata_Azadirachta indica": {
+   "fetched_at": "2026-12-07T17:18:07+00:00",
+   "file": "data\\raw\\opendata\\wikidata\\azadirachta_indica.json",
+   "licence": "Wikidata CC0 1.0",
+   "sha256": "57d7b0a59dcf1ca51a78daf9bdc7159db5713647e9d1ea69dc177f299faa1c9a",
+   "source_url": "https://query.wikidata.org/sparql?query=<found-in-taxon for Azadirachta indica>"
+  },
+  "wikidata_Bacopa monnieri": {
+   "fetched_at": "2026-12-07T17:17:44+00:00",
+   "file": "data\\raw\\opendata\\wikidata\\bacopa_monnieri.json",
+   "licence": "Wikidata CC0 1.0",
+   "sha256": "525f8c8227d730364056835289847deaa016ec559ffb7283ae67681ed6565026",
+   "source_url": "https://query.wikidata.org/sparql?query=<found-in-taxon for Bacopa monnieri>"
+  },
+  "wikidata_Boswellia serrata": {
+   "fetched_at": "2026-12-07T17:17:56+00:00",
+   "file": "data\\raw\\opendata\\wikidata\\boswellia_serrata.json",
+   "licence": "Wikidata CC0 1.0",
+   "sha256": "097ff1a2e55b61c26ffe84f54915ced606427f1aef6229f0037933849dee434a",
+   "source_url": "https://query.wikidata.org/sparql?query=<found-in-taxon for Boswellia serrata, Indian frankincense>"
+  },
+  "wikidata_Centella asiatica": {
+   "fetched_at": "2026-12-07T17:18:16+00:00",
+   "file": "data\\raw\\opendata\\wikidata\\centella_asiatica.json",
+   "licence": "Wikidata CC0 1.0",
+   "sha256": "d1b36fe71b3d5a70fb9c5ddfda4797cb3bc60f74b71cf30033d16898346968c6",
+   "source_url": "https://query.wikidata.org/sparql?query=<found-in-taxon for Centella asiatica, Gotu kola>"
+  },
+  "wikidata_Commiphora wightii": {
+   "fetched_at": "2026-12-07T17:17:52+00:00",
+   "file": "data\\raw\\opendata\\wikidata\\commiphora_wightii.json",
+   "licence": "Wikidata CC0 1.0",
+   "sha256": "44d78d990204a517ac54f60f27180c1b3fc2dc4a2409fd7081d9a70471d8e780",
+   "source_url": "https://query.wikidata.org/sparql?query=<found-in-taxon for Commiphora wightii, Commiphora mukul>"
+  },
+  "wikidata_Curcuma longa": {
+   "fetched_at": "2026-12-07T17:15:15+00:00",
+   "file": "data\\raw\\opendata\\wikidata\\curcuma_longa.json",
+   "licence": "Wikidata CC0 1.0",
+   "sha256": "26adce8c04a1044204c5793a4417bcd8e49a8c97fe05a90cae2c8dd5b92800a6",
+   "source_url": "https://query.wikidata.org/sparql?query=<found-in-taxon for Curcuma longa>"
+  },
+  "wikidata_Glycyrrhiza glabra": {
+   "fetched_at": "2026-12-07T17:15:23+00:00",
+   "file": "data\\raw\\opendata\\wikidata\\glycyrrhiza_glabra.json",
+   "licence": "Wikidata CC0 1.0",
+   "sha256": "6a4680af3cb67f806e9ae77b65267ebaea62580654f42a57427752307002def2",
+   "source_url": "https://query.wikidata.org/sparql?query=<found-in-taxon for Glycyrrhiza glabra>"
+  },
+  "wikidata_Gymnema sylvestre": {
+   "fetched_at": "2026-12-07T17:18:01+00:00",
+   "file": "data\\raw\\opendata\\wikidata\\gymnema_sylvestre.json",
+   "licence": "Wikidata CC0 1.0",
+   "sha256": "5dc7b2d69e472770460125c026bbf807328bb468ba59cfa55de1435848c79e09",
+   "source_url": "https://query.wikidata.org/sparql?query=<found-in-taxon for Gymnema sylvestre>"
+  },
+  "wikidata_Momordica charantia": {
+   "fetched_at": "2026-12-07T17:17:32+00:00",
+   "file": "data\\raw\\opendata\\wikidata\\momordica_charantia.json",
+   "licence": "Wikidata CC0 1.0",
+   "sha256": "e693af1427a542f10a935ea4c4571b5722d9234388dba64466d03abb37fa48dd",
+   "source_url": "https://query.wikidata.org/sparql?query=<found-in-taxon for Momordica charantia, Bitter gourd>"
+  },
+  "wikidata_Ocimum tenuiflorum": {
+   "fetched_at": "2026-12-07T17:17:48+00:00",
+   "file": "data\\raw\\opendata\\wikidata\\ocimum_tenuiflorum.json",
+   "licence": "Wikidata CC0 1.0",
+   "sha256": "8b3d8ba667d3b957d76cde6dac5d5afd0e64168187a306c429194be4bbfadece",
+   "source_url": "https://query.wikidata.org/sparql?query=<found-in-taxon for Ocimum tenuiflorum, Ocimum sanctum, Holy basil>"
+  },
+  "wikidata_Phyllanthus emblica": {
+   "fetched_at": "2026-12-07T17:18:21+00:00",
+   "file": "data\\raw\\opendata\\wikidata\\phyllanthus_emblica.json",
+   "licence": "Wikidata CC0 1.0",
+   "sha256": "813b736e55b5aeb98139b61f4a9a68791b0127372591b0df330509e08b926e03",
+   "source_url": "https://query.wikidata.org/sparql?query=<found-in-taxon for Phyllanthus emblica, Emblica officinalis>"
+  },
+  "wikidata_Piper nigrum": {
+   "fetched_at": "2026-12-07T17:15:38+00:00",
+   "file": "data\\raw\\opendata\\wikidata\\piper_nigrum.json",
+   "licence": "Wikidata CC0 1.0",
+   "sha256": "04b934d64d509c040578573cf1bfeb115b0b979e4c919af2908504a7c73b91c9",
+   "source_url": "https://query.wikidata.org/sparql?query=<found-in-taxon for Piper nigrum, Black pepper>"
+  },
+  "wikidata_Rauvolfia serpentina": {
+   "fetched_at": "2026-12-07T17:18:31+00:00",
+   "file": "data\\raw\\opendata\\wikidata\\rauvolfia_serpentina.json",
+   "licence": "Wikidata CC0 1.0",
+   "sha256": "a9af4df0ebc09fdf086ab9dd9b565b5d433ca9ba77806081b9aad62a4e91d0ee",
+   "source_url": "https://query.wikidata.org/sparql?query=<found-in-taxon for Rauvolfia serpentina>"
+  },
+  "wikidata_Terminalia chebula": {
+   "fetched_at": "2026-12-07T17:18:25+00:00",
+   "file": "data\\raw\\opendata\\wikidata\\terminalia_chebula.json",
+   "licence": "Wikidata CC0 1.0",
+   "sha256": "df3654fabb55175d789eb9febb52d93fd2a83f62bf3c4e8f409b33e1499ae5ce",
+   "source_url": "https://query.wikidata.org/sparql?query=<found-in-taxon for Terminalia chebula>"
+  },
+  "wikidata_Tinospora sinensis": {
+   "fetched_at": "2026-12-07T17:17:39+00:00",
+   "file": "data\\raw\\opendata\\wikidata\\tinospora_sinensis.json",
+   "licence": "Wikidata CC0 1.0",
+   "sha256": "335e00c302436bcced6210a029a6fb6cd25008ea196d166bd419a3434a97b169",
+   "source_url": "https://query.wikidata.org/sparql?query=<found-in-taxon for Tinospora sinensis, Tinospora cordifolia>"
+  },
+  "wikidata_Trigonella foenum-graecum": {
+   "fetched_at": "2026-12-07T17:15:42+00:00",
+   "file": "data\\raw\\opendata\\wikidata\\trigonella_foenum_graecum.json",
+   "licence": "Wikidata CC0 1.0",
+   "sha256": "355b44a3960240ae74937b9fc9b51d381fff1ba04ceba836ba8974aae4fc7ce4",
+   "source_url": "https://query.wikidata.org/sparql?query=<found-in-taxon for Trigonella foenum-graecum>"
+  },
+  "wikidata_Withania somnifera": {
+   "fetched_at": "2026-12-07T17:15:19+00:00",
+   "file": "data\\raw\\opendata\\wikidata\\withania_somnifera.json",
+   "licence": "Wikidata CC0 1.0",
+   "sha256": "9846f43f23a27b9028e3da8ca0085491f8f5231a98036ab49544aa19016b4ef8",
+   "source_url": "https://query.wikidata.org/sparql?query=<found-in-taxon for Withania somnifera>"
+  },
+  "wikidata_Zingiber officinale": {
+   "fetched_at": "2026-12-07T17:15:29+00:00",
+   "file": "data\\raw\\opendata\\wikidata\\zingiber_officinale.json",
+   "licence": "Wikidata CC0 1.0",
+   "sha256": "c48131d9cbe1911dbdbc457dcbc06452b2c1bf13a8c09f809ba70041a4d84ba6",
+   "source_url": "https://query.wikidata.org/sparql?query=<found-in-taxon for Zingiber officinale>"
+  }
+ }
+}

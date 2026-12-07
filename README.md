@@ -4,6 +4,23 @@ A research project built around **one shared knowledge graph** of Ayurvedic herb
 
 > **Everything here is research software. Outputs are research risk scores and hypotheses, never medical advice or a diagnosis.** The scores come from predicted enzyme inhibition and have known false alarms (for example ginger with warfarin).
 
+## Ayurveda Research Lab (local web app)
+
+A React + FastAPI front end over the engine below, for **explainable herb–drug interaction research**. It is local only (127.0.0.1) and every page carries this notice:
+
+> Research hypothesis only. Predictions are based on computational and biological evidence and are not clinical interaction probabilities, medical advice or a substitute for professional assessment.
+
+Pages: Overview, Interaction Explorer, Compound Explorer, Knowledge Graph, Evidence Explorer, Model Lab, Formulation Lab, Research Reports. Mechanistic score, research risk, percentile, evidence and uncertainty are always shown separately.
+
+**Data status.** This checkout runs on the IMPPAT 2.0 + SwissADME build (supplied as a built copy; IMPPAT cannot currently be crawled by script, `docs/BLOCKERS.md` B-001). CYP inhibition is SwissADME-*predicted*, so model agreement with the rule is not validation against real interactions (`docs/KNOWN_LIMITATIONS.md`). Keep the data local: IMPPAT is CC BY-NC-ND 4.0.
+
+```powershell
+cd backend; ..\.venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+cd frontend; npm run dev        # http://127.0.0.1:5173
+```
+
+Setup and rebuild steps: `docs/SETUP_WINDOWS.md`. Guides: `docs/BACKEND_GUIDE.md`, `docs/FRONTEND_GUIDE.md`, `docs/API_REFERENCE.md`, `docs/EXPERIMENT_GUIDE.md`. Research material: `research/`. Final report: `docs/FINAL_DELIVERY_REPORT.md`. The Streamlit demo below still works unchanged.
+
 ## Run it (short version)
 
 **On the computer where the data is already built** (open a terminal in the project folder):

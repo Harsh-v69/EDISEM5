@@ -1,0 +1,8 @@
+﻿# Backend adapter layer (FastAPI) for the EDISEM5 research engine.
+# Install AFTER the root requirements.txt (the engine: pandas, scikit-learn, rdkit, torch...), into the same .venv:
+#   .venv\Scripts\python -m pip install -r requirements.txt
+fastapi>=0.115
+uvicorn>=0.32
+pydantic>=2.9
+httpx>=0.27          # FastAPI TestClient
+reportlab>=4.2,<5.1      # PDF reports (pure Python)

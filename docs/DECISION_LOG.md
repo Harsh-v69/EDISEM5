@@ -1,0 +1,18 @@
+# Decision log
+
+| ID | Date | Decision | Why |
+|---|---|---|---|
+| D-001 | 2026-12-07 | Extend EDISEM5; do not rebuild. Backend adapter in `backend/`, frontend in `frontend/`, engine untouched in `ayurveda_kg/`. | Brief, non-negotiables A-B. |
+| D-002 | 2026-12-07 | Python 3.12 venv with the repo's pinned requirements; CUDA torch 2.11 from the cu128 index. `reportlab<5.1` because streamlit pins `pillow<13`. | Reproducible results need the pinned versions. |
+| D-003 | 2026-12-07 | Baseline before changes: 248 tests pass, 27 skip (they need data that is not in the repo). | Brief section 11. |
+| D-004 | 2026-12-07 | Backend `config.py` makes the repo root the working directory and puts it on `sys.path`. | The engine reads `data/processed/...` by relative path; reusing it unchanged beats copying it. |
+| D-005 | 2026-12-07 | Did not circumvent IMPPAT's bot protection (B-001). | Prohibited regardless of purpose; the licence also forbids redistribution. |
+| D-006 | 2026-12-07 | Built an open-data fallback: Wikidata/LOTUS (CC0) herb-compound occurrences; CYP inhibition from Veith 2009 (experimental where a compound is present, else a Random Forest prediction); the original drug-side sources. Outputs go to the same `data/processed` paths and are marked `source: opendata_fallback` in `kg_meta.json`. | Brief section 5: find a lawful alternative, document it, never substitute synthetic data silently. |
+| D-007 | 2026-12-07 | D-006 limitations, stated up front: labels differ from SwissADME-based ones; the CYP predictor and the downstream risk model both read Morgan fingerprints, so downstream skill is partly circular and must not be read as independent evidence; no compound-target or P-gp layer; October numbers are not reproduced. | Scientific integrity (brief K, L). |
+| D-008 | 2026-12-07 | Fallback reports are written to `*_opendata.md`; the repo's stored IMPPAT reports are left untouched. | Brief K: do not change reported results without justification. |
+| D-009 | 2026-12-07 | Veith inhibition files live in `data/raw/tdc_cyp_inhibition/`, not `tdc_cyp/`. | `build.load_tdc` globs `tdc_cyp/*.tab` and would read inhibition labels as substrate labels. |
+| D-010 | 2026-12-07 | Uncertainty shown as a bootstrap CI of the herb mean over its compounds, labelled as NOT clinical confidence or calibration. | Brief 6C; no ensemble exists yet. |
+| D-011 | 2026-12-08 | Switched the app from the open-data fallback to the user-supplied IMPPAT build (`data/raw`, `data/processed`). The fallback data folders were deleted by the user; `ayurveda_kg/opendata.py` and its tests are kept so the fallback can be rebuilt. | B-001 resolved by the user. Integrity check: 58/58 manifest hashes match; stored phase-4 results reproduce the stored report. |
+| D-012 | 2026-12-08 | Restored the committed `data/manifest.json`; the 25 fallback download records are kept in `data/manifest_opendata_fallback.json`. | The working manifest listed files that no longer exist. |
+| D-013 | 2026-12-08 | Formulation Lab gained a "saved IMPPAT formulation" mode (1,573 records, 777 with a scoped herb, 529 optimisable) next to the compose-your-own mode. The coverage floor applies only to saved formulations (it needs their therapeutic uses). | The page was built while no records existed. |
+| D-014 | 2026-12-08 | The Model Lab and generated results state that gold-set scores come from the cold-herb split and are ranked among all scored pairs, not among the 20 herbs for one drug. | The gold table differs from the Interaction Explorer's risk and percentile by design; the earlier wording implied otherwise. |
