@@ -8,7 +8,8 @@ from ayurveda_kg.demo.service import (CAVEAT, DemoData, ask, explain_pair, formu
 def data():
     nodes = {"Herb": pd.DataFrame({"id": ["herb:Piper nigrum", "herb:Curcuma longa"], "name": ["Piper nigrum", "Curcuma longa"]}),
              "Compound": pd.DataFrame({"id": ["cpd:c1", "cpd:c2", "cpd:c3"], "name": ["piperine", "plain", "curcumin"]}),
-             "Drug": pd.DataFrame({"id": ["drug:phenytoin", "drug:warfarin"], "name": ["phenytoin", "warfarin"]})}
+             "Drug": pd.DataFrame({"id": ["drug:phenytoin", "drug:warfarin"], "name": ["phenytoin", "warfarin"]}),
+             "Target": pd.DataFrame({"id": ["gene:CYP3A4", "gene:CYP2D6"], "symbol": ["CYP3A4", "CYP2D6"], "is_cyp": [True, True]})}
     mk = lambda rows, cols=("src", "dst"): pd.DataFrame(rows, columns=list(cols))
     edges = {"contains": mk([("herb:Piper nigrum", "cpd:c1"), ("herb:Piper nigrum", "cpd:c2"), ("herb:Curcuma longa", "cpd:c3")]),
              "predicted_cyp_inhibitor": mk([("cpd:c1", "gene:CYP3A4", "SwissADME (via IMPPAT)")], cols=("src", "dst", "source")),
@@ -109,3 +110,27 @@ def test_explain_pair_also_returns_structured_path_steps_for_drawing_the_chain()
     assert step == {"herb": "Piper nigrum", "compound": "piperine", "enzyme": "CYP3A4", "drug": "phenytoin",
                     "inhibitor_source": "SwissADME (via IMPPAT)", "substrate_source": "ChEMBL metabolism; TDC"}
     assert top[1]["path_steps"] == []
+
+
+def test_pair_graph_has_the_chain_nodes_flags_the_mechanistic_path_and_filters_to_the_pair():
+    from ayurveda_kg.demo.service import pair_graph
+    g = pair_graph(data(), "Piper nigrum", "phenytoin", top_n=2)
+    ids = {n["id"] for n in g["nodes"]}
+    assert {"herb:Piper nigrum", "drug:phenytoin", "cpd:c1", "cpd:c2", "gene:CYP3A4"} <= ids and "herb:Curcuma longa" not in ids
+    assert g["focus"] == ["herb:Piper nigrum", "drug:phenytoin"]
+    kinds = {(e["s"], e["t"], e["k"]): e for e in g["edges"]}
+    assert kinds[("cpd:c1", "gene:CYP3A4", "inhibitor")]["path"] is True                       # compound blocks an enzyme the drug is a substrate of
+    assert ("drug:phenytoin", "gene:CYP3A4", "substrate") in kinds and ("herb:Piper nigrum", "cpd:c1", "contains") in kinds
+    assert next(n for n in g["nodes"] if n["id"] == "cpd:c1")["p"] == 0.9
+
+
+def test_pair_graph_respects_top_n_and_full_graph_has_every_node_edge_and_a_position(tmp_path):
+    from ayurveda_kg.demo.service import full_graph, pair_graph
+    one = pair_graph(data(), "Piper nigrum", "phenytoin", top_n=1)
+    assert [n["id"] for n in one["nodes"] if n["type"] == "compound"] == ["cpd:c1"]
+    full = full_graph(data(), "Piper nigrum", "phenytoin", layout_cache=str(tmp_path / "layout.json"))
+    assert all("x" in n and "y" in n for n in full["nodes"]) and {e["k"] for e in full["edges"]} >= {"contains", "inhibitor", "substrate"}
+    assert {n["id"] for n in full["nodes"]} >= {"herb:Piper nigrum", "drug:phenytoin", "cpd:c1"} and full["focus"] == ["herb:Piper nigrum", "drug:phenytoin"]
+    again = full_graph(data(), "Piper nigrum", "phenytoin", layout_cache=str(tmp_path / "layout.json"))
+    assert {n["id"]: (n["x"], n["y"]) for n in again["nodes"]} == {n["id"]: (n["x"], n["y"]) for n in full["nodes"]}      # layout reused from disk
+    assert (tmp_path / "layout.json").exists()

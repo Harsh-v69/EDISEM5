@@ -72,6 +72,24 @@ def shares_table_html(df) -> str:
             "<tbody>" + "".join(rows) + "</tbody></table>")
 
 
+# Node and edge colours for the graph view: the one green accent plus neutral greys, so predicted (dashed, grey) and measured (solid) stay distinguishable.
+GRAPH_COLORS = {
+    "herb": "#2D7A66", "herb_border": "#1D5C4C", "compound": "#A9D2C6", "compound_border": "#74AE9D", "gene": "#B3BEB8", "gene_border": "#86948D",
+    "cyp": "#1D5C4C", "drug": "#1B2621", "contains": "#B7C5BF", "inhibitor": "#8DA69B", "substrate": "#1D5C4C", "nonsub": "#B7C5BF",
+    "modulates": "#D3DCD8", "targets": "#B0BCB6", "pgp": "#C2CDC8", "ddi": "#C2CDC8",
+    "accent": PALETTE["accent"], "accent_text": PALETTE["accent_text"], "text": PALETTE["text"],
+}
+
+
+def graph_html(payload: dict, mode: str = "pair") -> str:
+    """Self-contained interactive graph page (vis-network from a CDN) for st.components.v1.html. mode is 'pair' (layered chain) or 'all' (fixed layout)."""
+    import json
+    tpl = Path(__file__).with_name("graph.html").read_text(encoding="utf-8")
+    vars_ = "".join(f"--{k.replace('_', '-')}:{v};" for k, v in PALETTE.items())
+    data = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+    return tpl.replace("__VARS__", vars_).replace("__COLORS__", json.dumps(GRAPH_COLORS)).replace("__MODE__", mode).replace("__DATA__", data)
+
+
 def load_css() -> str:
     variables = ":root{" + "".join(f"--{k.replace('_', '-')}:{v};" for k, v in PALETTE.items()) + "}"
     return FONT_IMPORT + variables + Path(__file__).with_name("style.css").read_text(encoding="utf-8")

@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))      # `streamlit r
 
 import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
+import streamlit.components.v1 as components  # noqa: E402
 
 from ayurveda_kg.demo import service as S  # noqa: E402
 from ayurveda_kg.demo import ui  # noqa: E402
@@ -26,6 +27,11 @@ def get_data():
 @st.cache_resource(show_spinner="Loading the text index and models (first search only)")
 def get_retriever():
     return S.build_retriever()
+
+
+@st.cache_resource(show_spinner="Laying out the full graph (first time only)")
+def get_full_graph():
+    return S.full_graph(get_data())
 
 
 html('<h1 class="page-title">Herb and drug research tool</h1>'
@@ -49,12 +55,13 @@ with tab1:
         s = r["scores"]
         left, right = st.columns([1, 2], gap="medium")
         left.markdown(f'<div class="hero-score"><div class="label">Research risk score</div><div class="value">{s["risk_rf"]:.2f}</div>'
-                      f'<div class="note">Average predicted probability across {s["n_compounds"]} compounds of this herb.</div></div>', unsafe_allow_html=True)
-        right.markdown('<div class="stats">' + ui.stat_html("Mechanistic score", f"{s['risk_silver']:.2f}", "rule based, from enzyme data")
-                       + ui.stat_html("Rank for this drug", f"{s['percentile_for_drug']:.0%}", "percentile among the 20 herbs")
-                       + ui.stat_html("Compounds scored", s["n_compounds"], "from IMPPAT") + "</div>", unsafe_allow_html=True)
+                      f'<div class="note">The average chance that the {s["n_compounds"]} compounds of this herb block an enzyme this drug needs. Higher means more concern. Not the chance of a real interaction.</div></div>', unsafe_allow_html=True)
+        right.markdown('<div class="stats">' + ui.stat_html("Mechanistic score", f"{s['risk_silver']:.2f}", "Share of labelled compounds that a fixed enzyme rule flags. No model involved.")
+                       + ui.stat_html("Rank for this drug", f"{s['percentile_for_drug']:.0%}", "Share of the 20 herbs that score the same or lower for this drug. Higher means closer to the top.")
+                       + ui.stat_html("Compounds scored", s["n_compounds"], "How many compounds of this herb went into the score. Each counts equally.") + "</div>", unsafe_allow_html=True)
 
         html('<div class="section-title">Published evidence</div>')
+        html('<p class="muted">Human studies curated by this project. A missing study does not mean the pair is safe.</p>')
         if r["gold"]:
             for g in r["gold"]:
                 kind, verdict = ("accent", "Interaction reported") if g["label"] == 1 else ("neutral", "No interaction found")
@@ -65,12 +72,25 @@ with tab1:
             html('<div class="card"><span class="muted">No published human study for this pair is in the curated set. The score above is the only evidence here.</span></div>')
 
         html('<div class="section-title">What drives the score</div>')
+        html('<p class="muted"><strong>Probability</strong> is the chance, according to the model, that the compound blocks an enzyme this drug needs. '
+             '<strong>Mechanistic hit</strong> means the enzyme rule flags the compound directly. Each line below is one route from herb to drug.</p>')
         body = ""
         for c in r["compounds"]:
             tag = {1: ui.chip("Mechanistic hit", "accent"), 0: ui.chip("No mechanistic hit"), -1: ui.chip("Undetermined"), None: ui.chip("Not labelled")}[c["silver_label"]]
             body += (f'<div class="compound"><div class="compound-head"><span class="compound-name">{ui.esc(c["name"])}</span>'
                      f'<span class="compound-p">probability {c["p"]:.2f} {tag}</span></div>' + "".join(ui.path_html(st_) for st_ in c["path_steps"]) + "</div>")
         html(f'<div class="card">{body}</div>')
+
+        html('<div class="section-title">Knowledge graph</div>')
+        g1, g2 = st.columns([1, 2])
+        show_all = g1.toggle("Show all nodes and edges", key="graph_all", help="Draws the whole graph (about 3,400 nodes and 18,000 edges). Your selected herb and drug stay highlighted.")
+        n_comp = g2.select_slider("Compounds shown for this pair", options=[5, 8, 12, 20, 30], value=12, key="graph_n", disabled=show_all)
+        if show_all:
+            graph = {**get_full_graph(), "focus": [f"herb:{herb}", f"drug:{drug}"]}
+        else:
+            graph = S.pair_graph(d, herb, drug, n_comp)
+        components.html(ui.graph_html(graph, "all" if show_all else "pair"), height=660)
+        html('<p class="muted">Select a node to see its links, drag to rearrange, scroll to zoom. Dashed lines are predictions, not measurements.</p>')
 
         html(f'<div class="section-title">Highest scores for {ui.esc(drug)}</div>')
         rank = S.risk_ranking(d, drug, 8).rename(columns={"herb": "Herb", "risk_rf": "Research risk score"})
@@ -100,9 +120,11 @@ with tab2:
             html(f'<div class="card"><span class="muted">{ui.esc(res["message"])}</span></div>')
         else:
             html('<div class="section-title">Suggested shares</div>')
+            html('<p class="muted">Baseline is an equal split, because the source gives no amounts. Suggested is the lowest risk split that keeps every therapeutic use above the coverage you set.</p>')
             html(f'<div class="card">{ui.shares_table_html(res["table"])}</div>')
             html(f'<p class="muted">{res["fixed_ingredients"]} other ingredients stay fixed and unscored. Lowest therapeutic coverage kept: {res["min_coverage_ratio"]:.2f}.</p>')
             html('<div class="section-title">Predicted risk for this formulation</div>')
+            html('<p class="muted">The research risk score of each herb for that drug, averaged by share in the formulation. Lower is better. "was" is the baseline value.</p>')
             html('<div class="stats">' + "".join(ui.stat_html(x, f"{res['risk_after'][x]:.3f}", f"was {res['risk_before'][x]:.3f}") for x in pat) + "</div>")
             for f in res["flags"]:
                 html(f'<div class="notice">{ui.esc(f)}</div>')

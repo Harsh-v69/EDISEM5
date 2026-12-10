@@ -92,6 +92,135 @@ def explain_pair(d: DemoData, herb: str, drug: str, top_n=5) -> dict:
     return {"herb": herb, "drug": drug, "scores": scores, "compounds": comps, "gold": gold, "caveat": CAVEAT}
 
 
+EDGE_KINDS = {"contains": "contains", "modulates": "modulates", "predicted_cyp_inhibitor": "inhibitor", "predicted_pgp_substrate": "pgp",
+              "targets": "targets", "substrate_of": "substrate", "non_substrate_of": "nonsub", "ddi": "ddi"}
+_NODE_TABLES = (("Herb", "herb"), ("Compound", "compound"), ("Target", "gene"), ("Drug", "drug"))
+
+
+def _edge_source(row, table: str) -> str:
+    if table == "contains":
+        return "IMPPAT"
+    v = row.get("source", row.get("sources", ""))
+    if isinstance(v, str):
+        return v
+    try:
+        return "; ".join(map(str, v))
+    except TypeError:
+        return str(v)
+
+
+def _graph_nodes(d: DemoData, only: set | None = None) -> dict:
+    """id -> node dict for the four node types; `only` limits it to the given ids."""
+    out = {}
+    for table, typ in _NODE_TABLES:
+        df = d.nodes.get(table)
+        if df is None:
+            continue
+        for r in df.itertuples(index=False):
+            if only is not None and r.id not in only:
+                continue
+            if typ == "gene":
+                out[r.id] = {"id": r.id, "type": "gene", "label": r.symbol, "cyp": bool(getattr(r, "is_cyp", False))}
+            elif typ == "herb":
+                out[r.id] = {"id": r.id, "type": "herb", "label": r.name, "info": {"Common name": getattr(r, "common", "") or r.name}}
+            elif typ == "drug":
+                out[r.id] = {"id": r.id, "type": "drug", "label": r.name, "info": {"Class": getattr(r, "cls", "")}}
+            else:
+                out[r.id] = {"id": r.id, "type": "compound", "label": r.name, "info": {}}
+    return out
+
+
+def pair_graph(d: DemoData, herb: str, drug: str, top_n=12) -> dict:
+    """The sub-graph behind one score: herb, its top compounds for this drug, the CYP enzymes they are predicted to block, and the drug's own enzymes.
+    Edges on a real path (compound blocks an enzyme the drug is a substrate of) are flagged."""
+    herb_id, drug_id = f"herb:{herb}", f"drug:{drug}"
+    contains = d.edges["contains"]
+    cids = set(contains.loc[contains["src"] == herb_id, "dst"])
+    r = d.cd_risk[(d.cd_risk["drug"] == drug_id) & d.cd_risk["compound"].isin(cids)].sort_values(["p", "compound"], ascending=[False, True]).head(top_n)
+    shown = list(r["compound"])
+    p_of = dict(zip(r["compound"], r["p"]))
+    lab = d.labels[d.labels["drug"] == drug_id].set_index("compound")["label"] if len(d.labels) else pd.Series(dtype=int)
+    empty = pd.DataFrame(columns=["src", "dst", "source"])
+    inhib, subs, nonsub = (d.edges.get(k, empty) for k in ("predicted_cyp_inhibitor", "substrate_of", "non_substrate_of"))
+    inhib = inhib[inhib["src"].isin(shown)]
+    drug_subs = subs[subs["src"] == drug_id]
+    drug_non = nonsub[nonsub["src"] == drug_id]
+    genes = set(inhib["dst"]) | set(drug_subs["dst"]) | set(drug_non["dst"])
+    nodes = _graph_nodes(d, {herb_id, drug_id, *shown, *genes})
+    for c in shown:
+        n = nodes.get(c)
+        if n:
+            tag = {1: "Mechanistic hit", 0: "No mechanistic hit", -1: "Undetermined"}.get(int(lab[c]) if c in lab.index else None, "Not labelled")
+            n["p"] = float(p_of[c])
+            n["info"] = {"Model probability": f"{p_of[c]:.2f}", "Mechanistic label": tag}
+    if herb_id in nodes:
+        nodes[herb_id]["info"]["Compounds in IMPPAT"] = str(len(cids))
+    edges = [{"s": herb_id, "t": c, "k": "contains", "src": "IMPPAT", "path": False} for c in shown]
+    sub_genes = set(drug_subs["dst"])
+    edges += [{"s": x.src, "t": x.dst, "k": "inhibitor", "src": str(x.source), "path": x.dst in sub_genes} for x in inhib.itertuples()]
+    edges += [{"s": drug_id, "t": x.dst, "k": "substrate", "src": str(x.source), "path": False} for x in drug_subs.itertuples()]
+    edges += [{"s": drug_id, "t": x.dst, "k": "nonsub", "src": str(x.source), "path": False} for x in drug_non.itertuples()]
+    return _finish_graph(list(nodes.values()), edges, [herb_id, drug_id])
+
+
+def full_graph(d: DemoData, herb: str | None = None, drug: str | None = None, layout_cache: str | None = "data/processed/kg/graph_layout.json") -> dict:
+    """Every node and edge, with a fixed layout so the browser never has to run physics. Selected herb and drug are listed in `focus`."""
+    nodes = _graph_nodes(d)
+    edges = []
+    for table, kind in EDGE_KINDS.items():
+        df = d.edges.get(table)
+        if df is None:
+            continue
+        for row in df.to_dict("records"):
+            if row["src"] in nodes and row["dst"] in nodes:
+                edges.append({"s": row["src"], "t": row["dst"], "k": kind, "src": _edge_source(row, table), "path": False})
+    used = {e["s"] for e in edges} | {e["t"] for e in edges}
+    nodes = {i: n for i, n in nodes.items() if i in used}
+    pos = _cached_layout(list(nodes), [(e["s"], e["t"]) for e in edges], layout_cache)
+    for i, n in nodes.items():
+        n["x"], n["y"] = pos[i]
+    return _finish_graph(list(nodes.values()), edges, [f"herb:{herb}", f"drug:{drug}"] if herb and drug else [])
+
+
+def _cached_layout(ids: list, pairs: list, path: str | None) -> dict:
+    """The layout takes about 40 s, so it is saved next to the graph tables and reused while the graph is unchanged."""
+    import hashlib
+    import json
+    from pathlib import Path
+    key = hashlib.sha1(("|".join(sorted(ids)) + str(len(pairs))).encode("utf-8")).hexdigest()
+    f = Path(path) if path else None
+    if f is not None and f.exists():
+        saved = json.loads(f.read_text(encoding="utf-8"))
+        if saved.get("key") == key:
+            return {i: tuple(v) for i, v in saved["pos"].items()}
+    pos = layout_positions(ids, pairs)
+    if f is not None and f.parent.exists():
+        f.write_text(json.dumps({"key": key, "pos": pos}), encoding="utf-8")
+    return pos
+
+
+def layout_positions(ids: list, pairs: list, scale=1800.0, seed=7) -> dict:
+    """Force-directed positions in pixel units (computed once in Python; the browser then only draws)."""
+    import networkx as nx
+    g = nx.Graph()
+    g.add_nodes_from(ids)
+    g.add_edges_from(pairs)
+    pos = nx.spring_layout(g, k=1.4 / max(len(ids), 1) ** 0.5, iterations=60, seed=seed)
+    return {i: (round(float(x) * scale, 1), round(float(y) * scale, 1)) for i, (x, y) in pos.items()}
+
+
+def _finish_graph(nodes: list, edges: list, focus: list) -> dict:
+    from ayurveda_kg.demo.ui import clean_dashes
+    ids = {n["id"] for n in nodes}
+    for n in nodes:
+        n["label"] = clean_dashes(n["label"])
+        n["info"] = {clean_dashes(k): clean_dashes(v) for k, v in n.get("info", {}).items()}
+    for e in edges:
+        e["src"] = clean_dashes(e["src"])
+    edges = [e for e in edges if e["s"] in ids and e["t"] in ids]
+    return {"nodes": nodes, "edges": edges, "focus": [f for f in focus if f in ids]}
+
+
 def formulation_choices(d: DemoData) -> pd.DataFrame:
     f = d.forms.copy()
     f["n_in_scope"] = f["in_scope"].map(lambda x: len(set(x)))

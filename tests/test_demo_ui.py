@@ -74,8 +74,16 @@ def test_css_is_built_from_the_palette_variables_and_uses_the_chosen_fonts():
 
 def test_no_em_or_en_dash_anywhere_in_the_demo_sources():
     root = Path(__file__).resolve().parents[1]
-    files = [root / "ayurveda_kg/demo/app.py", root / "ayurveda_kg/demo/ui.py", root / "ayurveda_kg/demo/service.py", root / "ayurveda_kg/demo/style.css",
+    files = [root / "ayurveda_kg/demo/app.py", root / "ayurveda_kg/demo/ui.py", root / "ayurveda_kg/demo/service.py", root / "ayurveda_kg/demo/style.css", root / "ayurveda_kg/demo/graph.html",
              root / ".streamlit/config.toml"]
     for f in files:
         text = f.read_text(encoding="utf-8")
         assert EM not in text and EN not in text, f.name
+
+
+def test_graph_html_embeds_the_data_escapes_script_endings_and_keeps_dashes_out():
+    from ayurveda_kg.demo.ui import graph_html
+    payload = {"nodes": [{"id": "a", "type": "herb", "label": "x</script><b>", "info": {}}], "edges": [], "focus": ["a"]}
+    h = graph_html(payload, "pair")
+    assert r"x<\/script>" in h and "x</script><b>" not in h and 'var MODE = "pair"' in h and "__DATA__" not in h and "__COLORS__" not in h and "--accent:#2D7A66" in h
+    assert EM not in h and EN not in h

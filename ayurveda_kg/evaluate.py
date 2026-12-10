@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import average_precision_score, roc_auc_score
 
-from ayurveda_kg.splits import assert_disjoint, assign_folds, herb_group_folds, split_pairs
+from ayurveda_kg.splits import assert_disjoint, assign_folds, herb_group_folds, scaffold_assign, split_pairs
 
 SPLITS = ("cold_compound", "cold_herb", "cold_drug", "random_pair")
 
@@ -27,13 +27,21 @@ def grouped_auroc(df: pd.DataFrame, by: str, y="label", p="p"):
     return (float(np.mean(vals)) if vals else float("nan")), len(vals)
 
 
-def make_folds(split, labels, contains, k=5, seed=0) -> list[dict]:
-    """Each fold: train_pairs, test_pairs (labelled 0/1 only) and the node sets the training graph may contain."""
+def make_folds(split, labels, contains, k=5, seed=0, smiles=None) -> list[dict]:
+    """Each fold: train_pairs, test_pairs (labelled 0/1 only) and the node sets the training graph may contain.
+    `smiles` ({compound id: SMILES}) is only needed for the extra 'scaffold' split."""
     lab = labels[labels["label"].isin([0, 1])]
     comps, drugs = set(labels["compound"]), set(labels["drug"])
     folds = []
     if split == "cold_compound":
         a = assign_folds(comps, k, seed)
+        for f in range(k):
+            test_c = {c for c, x in a.items() if x == f}
+            tr, te = split_pairs(lab, comps - test_c, test_c)
+            folds.append({"train_pairs": tr, "test_pairs": te, "train_compounds": comps - test_c, "train_drugs": drugs})
+    elif split == "scaffold":        # cold-compound with whole Bemis-Murcko scaffold groups held out together (extra, not in SPLITS)
+        assert smiles is not None, "the scaffold split needs smiles={compound id: SMILES}"
+        a = scaffold_assign({c: smiles[c] for c in comps}, k)
         for f in range(k):
             test_c = {c for c, x in a.items() if x == f}
             tr, te = split_pairs(lab, comps - test_c, test_c)

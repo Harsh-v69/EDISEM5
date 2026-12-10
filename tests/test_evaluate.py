@@ -91,3 +91,13 @@ def test_grouped_auroc_reveals_a_model_that_only_knows_the_group_base_rate():
     pooled = metrics(df.label.values, df.p.values)["auroc"]
     within, _ = grouped_auroc(df, "drug")
     assert pooled > 0.7 and within == pytest.approx(0.5)               # pooled looks good; within-drug shows it learned nothing per drug
+
+
+def test_scaffold_split_is_cold_compound_with_scaffold_groups_kept_together():
+    smi = {f"c{i}": ["c1ccccc1C", "C1CCNCC1", "c1ccc2ccccc2c1", "C1CC1O"][i % 4] for i in range(40)}
+    folds = make_folds("scaffold", toy_labels(), toy_contains(), k=4, smiles=smi)
+    for f in folds:
+        te, tr = set(f["test_pairs"]["compound"]), set(f["train_pairs"]["compound"])
+        assert te and not te & tr and {smi[c] for c in te}.isdisjoint({smi[c] for c in tr})
+    with pytest.raises(AssertionError):
+        make_folds("scaffold", toy_labels(), toy_contains())

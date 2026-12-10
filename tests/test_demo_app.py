@@ -49,3 +49,14 @@ def test_no_em_or_en_dash_is_visible_anywhere_in_the_rendered_page():
     at = AppTest.from_file(APP, default_timeout=120).run()
     shown = page_text(at) + " ".join(str(e.value) for e in at.get("selectbox")) + " ".join(str(o) for s in at.selectbox for o in s.options)
     assert EM not in shown and EN not in shown
+
+
+def test_graph_section_shows_the_pair_graph_by_default_and_the_full_graph_when_toggled():
+    at = AppTest.from_file(APP, default_timeout=180).run()
+    assert not at.exception, at.exception
+    assert "Knowledge graph" in page_text(at)
+    assert at.toggle(key="graph_all").value is False and at.select_slider(key="graph_n").value == 12
+    if Path("data/processed/kg/graph_layout.json").exists():                           # the full layout takes ~40 s to compute the first time
+        at.toggle(key="graph_all").set_value(True).run()
+        assert not at.exception, at.exception
+        assert at.select_slider(key="graph_n").disabled

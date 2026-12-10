@@ -63,6 +63,7 @@ Test suite: 250 automated tests, all passing (`.\.venv\Scripts\python -m pytest 
 
 ## 5. Log (newest first)
 
+- **2026-10-03, interactive knowledge graph in the demo.** The "Check a pair" tab now has a Knowledge graph section that redraws when the herb or drug changes: herb, its top compounds (5 to 30, your choice), the CYP enzymes they are predicted to block, and the drug, laid out left to right with mechanistic paths in green. A "Show all nodes and edges" switch draws the whole graph (3,418 nodes, 18,256 edges) with your pair highlighted. Click a node to see and jump through its links, search by name, hide a node type, fit or clear the view; dashed lines are predictions, solid are measured. Layout for the full graph is computed once (about 40 seconds) and saved to `data/processed/kg/graph_layout.json`. The graph library (vis-network) loads from a CDN, so the graph needs an internet connection.
 - **2026-10-03, demo redesign and Gemini answers.** Light theme with one green accent (WCAG AA contrast tested), Geist fonts, evidence chips, compound-to-enzyme-to-drug chains with sources, and no em or en dashes anywhere on screen (a test scans the source and the rendered page). The Search tab now answers with Gemini when `GEMINI_API_KEY` is set in a git-ignored `.env`, and falls back to local qwen3:8b if Gemini fails; the page says which one answered. Only the question and public-domain text passages go to Google. Fonts load from Google Fonts, with system fonts as the offline fallback.
 - **2026-10-03, Phase 8 complete (demo and paper drafts).**
   - **Demo** (`streamlit run ayurveda_kg/demo/app.py`, local only because IMPPAT-derived data cannot be redistributed): all logic is in tested pure functions (`demo/service.py`), the app only renders. Risk lookup shows the score, its rank, the compounds driving it, the real CYP path with sources for each, and the published human study where one exists (the ginger-warfarin trial negative is shown as "no interaction found"). The formulation tab re-weights a real formulation for several drugs at once. Headless app tests on the real data pass; a real-browser check confirmed the page renders (my attempts to drive the dropdowns by hand did not register because the pane stopped redrawing, so interactions are covered by the headless tests, not visually).
@@ -169,3 +170,10 @@ Everything downloaded is recorded here and, for data files, in `data/manifest.js
 **Engineering / publication**
 - Add CI (run tests on push); fix line-ending noise (CRLF) with a `.gitattributes`; consider data versioning; containerise for reproducibility; document GPU non-determinism in the GNN runs.
 - Re-verify the LASI and other brief-sourced statistics near submission; choose venue; internal and mentor review.
+
+## 2026-12-11: paper updated with the data-dependent analyses
+- `research/data_analyses.py` (parts describe, audit, curves, bootstrap, noise, scaffold, report) writes aggregates only; see `research/DATA_ANALYSES.md` and `research/figures/`.
+- Audit: 173/174 paper numbers reproduce; the one error was "7 drug classes" (data has 14), fixed in the paper and Fig. 2.
+- New: pooled ROC/PR/calibration/selective curves, cluster-bootstrap CIs, scaffold split (`splits.scaffold_assign`, `make_folds("scaffold")`), RF label-noise tests. RF beats GNN on every cold split (CIs exclude 0); GNN vs MLP is not distinguishable except a small gain on cold_drug.
+- Tests with data: backend 36 passed; engine 286 passed with one Streamlit graph-toggle test excluded (it did not finish in 30 min; not investigated).
+- Paper: `docs/paper/AyurvedaLab_IEEE_Paper_v2.docx/.pdf`. Not done: SwissADME vs Veith agreement (needs download), open-data replication re-audit.

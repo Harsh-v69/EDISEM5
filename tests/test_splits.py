@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from ayurveda_kg.splits import assert_disjoint, assign_folds, herb_group_folds, herb_holdout, split_pairs
+from ayurveda_kg.splits import assert_disjoint, assign_folds, herb_group_folds, herb_holdout, murcko_scaffold, scaffold_assign, split_pairs
 
 
 def test_assign_folds_covers_everything_once_balanced_and_deterministic():
@@ -49,3 +49,15 @@ def test_split_pairs_drops_unlabelled_and_respects_both_axes():
     assert set(tr.compound) <= {"c1", "c3"} and set(te.compound) == {"c2"} and len(te) == 1
     tr, te = split_pairs(lab, train_compounds={"c1", "c2", "c3"}, test_compounds={"c1", "c2", "c3"}, train_drugs={"a"}, test_drugs={"b"})
     assert set(tr.drug) == {"a"} and set(te.drug) == {"b"}
+
+
+def test_scaffold_groups_never_straddle_folds_and_are_balanced():
+    smi = {"a": "c1ccccc1C", "b": "c1ccccc1CC", "c": "c1ccccc1O",          # three benzene derivatives: one scaffold
+           "d": "C1CCNCC1", "e": "C1CCNCC1C",                                # piperidines
+           "f": "CCCC", "g": "CCO", "h": "c1ccc2ccccc2c1", "i": "c1ccc2ccccc2c1C", "j": "C1CC1"}
+    assert murcko_scaffold("c1ccccc1CC") == murcko_scaffold("c1ccccc1O") == "c1ccccc1" and murcko_scaffold("CCCC") == "" and murcko_scaffold("nope(") == ""
+    a = scaffold_assign(smi, k=3)
+    assert set(a) == set(smi) and a == scaffold_assign(smi, k=3)
+    assert len({a["a"], a["b"], a["c"]}) == 1 and len({a["d"], a["e"]}) == 1 and len({a["h"], a["i"]}) == 1
+    sizes = pd.Series(a).value_counts()
+    assert sizes.max() - sizes.min() <= 2

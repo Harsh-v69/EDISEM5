@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Segoe UI, system-ui, -apple-system, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1D5C4C"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#56675F"/></marker></defs>
+<rect width="1600" height="900" fill="#F8FAF9"/>
+<text x="40" y="46" font-size="28" fill="#1B2621" font-weight="700" text-anchor="start">System architecture</text>
+<text x="40" y="72" font-size="14.5" fill="#56675F" font-weight="400" text-anchor="start">Data, classical texts and clinical inputs go in. Traceable interaction screening, formulation guidance, cited search and constitution assessment come out.</text>
+<text x="40" y="106" font-size="14" fill="#1D5C4C" font-weight="700" text-anchor="start">1  Sources</text>
+<text x="335" y="106" font-size="14" fill="#1D5C4C" font-weight="700" text-anchor="start">2  Ingest and prepare</text>
+<text x="630" y="106" font-size="14" fill="#1D5C4C" font-weight="700" text-anchor="start">3  Stored data</text>
+<text x="945" y="106" font-size="14" fill="#1D5C4C" font-weight="700" text-anchor="start">4  Engines</text>
+<text x="1295" y="106" font-size="14" fill="#1D5C4C" font-weight="700" text-anchor="start">5  Application</text>
+<rect x="40" y="118" width="250" height="300" rx="14" fill="#EDF1EF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="54" y="140" font-size="11.5" fill="#1D5C4C" font-weight="700" text-anchor="start">STRUCTURED DATA</text>
+<rect x="54" y="152.0" width="222" height="42.4" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="66" y="170.2" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">IMPPAT 2.0</text>
+<text x="66" y="188.2" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">herbs, compounds, ADMET</text>
+<rect x="54" y="204.4" width="222" height="42.4" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="66" y="222.6" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">ChEMBL</text>
+<text x="66" y="240.6" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">drug metabolism</text>
+<rect x="54" y="256.8" width="222" height="42.4" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="66" y="275.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">DGIdb</text>
+<text x="66" y="293.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">drug and gene links</text>
+<rect x="54" y="309.2" width="222" height="42.4" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="66" y="327.4" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">DDInter 2.0</text>
+<text x="66" y="345.4" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">drug and drug levels</text>
+<rect x="54" y="361.6" width="222" height="42.4" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="66" y="379.8" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">TDC</text>
+<text x="66" y="397.8" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">CYP substrate labels</text>
+<rect x="40" y="428" width="250" height="142" rx="14" fill="#EDF1EF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="54" y="450" font-size="11.5" fill="#1D5C4C" font-weight="700" text-anchor="start">TEXT AND EVIDENCE</text>
+<rect x="54" y="462.0" width="222" height="42.0" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="66" y="480.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Classical texts</text>
+<text x="66" y="498.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">Charaka, Sushruta (OCR)</text>
+<rect x="54" y="514.0" width="222" height="42.0" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="66" y="532.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Gold set</text>
+<text x="66" y="550.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">literature verified pairs</text>
+<rect x="40" y="580" width="250" height="142" rx="14" fill="#EDF1EF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="54" y="602" font-size="11.5" fill="#1D5C4C" font-weight="700" text-anchor="start">CLINICAL INPUTS</text>
+<rect x="54" y="614.0" width="222" height="42.0" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="66" y="632.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Tongue and nail images</text>
+<text x="66" y="650.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">photos with consent</text>
+<rect x="54" y="666.0" width="222" height="42.0" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="66" y="684.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Pulse readings</text>
+<text x="66" y="702.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">sensor signals</text>
+<rect x="335" y="118" width="250" height="300" rx="14" fill="#EDF1EF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="349" y="140" font-size="11.5" fill="#1D5C4C" font-weight="700" text-anchor="start">STRUCTURED PIPELINE</text>
+<rect x="349" y="152.0" width="222" height="55.5" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="361" y="176.75" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Crawl and parse</text>
+<text x="361" y="194.75" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">IMPPAT pages, formulations</text>
+<rect x="349" y="217.5" width="222" height="55.5" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="361" y="242.25" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Fetch open datasets</text>
+<text x="361" y="260.25" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">ChEMBL, DGIdb, DDInter, TDC</text>
+<rect x="349" y="283.0" width="222" height="55.5" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="361" y="307.75" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Scope and ID mapping</text>
+<text x="361" y="325.75" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">herbs, drugs, CYP enzymes</text>
+<rect x="349" y="348.5" width="222" height="55.5" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="361" y="373.25" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Build graph tables</text>
+<text x="361" y="391.25" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">Parquet nodes and edges</text>
+<rect x="335" y="428" width="250" height="142" rx="14" fill="#EDF1EF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="349" y="450" font-size="11.5" fill="#1D5C4C" font-weight="700" text-anchor="start">TEXT PIPELINE</text>
+<rect x="349" y="462.0" width="222" height="42.0" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="361" y="480.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Clean and chunk</text>
+<text x="361" y="498.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">OCR fixes, passages</text>
+<rect x="349" y="514.0" width="222" height="42.0" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="361" y="532.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Alias lexicon</text>
+<text x="361" y="550.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">turmeric = Haridra</text>
+<rect x="335" y="580" width="250" height="142" rx="14" fill="#EDF1EF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="349" y="602" font-size="11.5" fill="#1D5C4C" font-weight="700" text-anchor="start">CLINICAL PIPELINE</text>
+<rect x="349" y="614.0" width="222" height="42.0" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="361" y="632.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Image preparation</text>
+<text x="361" y="650.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">crop, colour, lighting</text>
+<rect x="349" y="666.0" width="222" height="42.0" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="361" y="684.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Signal cleaning</text>
+<text x="361" y="702.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">filter, split into beats</text>
+<rect x="630" y="118" width="270" height="300" rx="14" fill="#EDF1EF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="644" y="140" font-size="11.5" fill="#1D5C4C" font-weight="700" text-anchor="start">KNOWLEDGE GRAPH AND LABELS</text>
+<rect x="644" y="152.0" width="242" height="55.5" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="656" y="176.75" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Knowledge graph</text>
+<text x="656" y="194.75" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">Herb, Compound, Gene, Drug</text>
+<rect x="644" y="217.5" width="242" height="55.5" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="656" y="242.25" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Silver labels</text>
+<text x="656" y="260.25" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">compound and drug pairs</text>
+<rect x="644" y="283.0" width="242" height="55.5" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="656" y="307.75" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Label edge masking</text>
+<text x="656" y="325.75" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">hides the label source</text>
+<rect x="644" y="348.5" width="242" height="55.5" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="656" y="373.25" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Cold splits</text>
+<text x="656" y="391.25" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">unseen compound, herb, drug</text>
+<rect x="630" y="428" width="270" height="142" rx="14" fill="#EDF1EF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="644" y="450" font-size="11.5" fill="#1D5C4C" font-weight="700" text-anchor="start">TEXT STORES</text>
+<rect x="644" y="462.0" width="242" height="42.0" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="656" y="480.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Dense index</text>
+<text x="656" y="498.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">MiniLM passage embeddings</text>
+<rect x="644" y="514.0" width="242" height="42.0" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="656" y="532.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Text graph</text>
+<text x="656" y="550.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">grounded triples, co-mentions</text>
+<rect x="630" y="580" width="270" height="142" rx="14" fill="#EDF1EF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="644" y="602" font-size="11.5" fill="#1D5C4C" font-weight="700" text-anchor="start">CLINICAL STORES</text>
+<rect x="644" y="614.0" width="242" height="42.0" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="656" y="632.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Labelled clinical set</text>
+<text x="656" y="650.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">expert annotated, consented</text>
+<rect x="644" y="666.0" width="242" height="42.0" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="656" y="684.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Feature store</text>
+<text x="656" y="702.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">image and signal features</text>
+<rect x="945" y="118" width="305" height="300" rx="14" fill="#EDF1EF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="959" y="140" font-size="11.5" fill="#1D5C4C" font-weight="700" text-anchor="start">INTERACTION AND COMPOSITION</text>
+<rect x="959" y="152.0" width="277" height="55.5" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="971" y="176.75" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Risk models</text>
+<text x="971" y="194.75" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">Random Forest, GraphSAGE, MLP, prior</text>
+<rect x="959" y="217.5" width="277" height="55.5" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="971" y="242.25" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Out-of-fold risk</text>
+<text x="971" y="260.25" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">compound and drug, then herb and drug</text>
+<rect x="959" y="283.0" width="277" height="55.5" rx="9" fill="#FFFFFF" stroke="#2D7A66" stroke-width="1.2"/>
+<text x="971" y="307.75" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Composition optimiser</text>
+<text x="971" y="325.75" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">linear programme, coverage floor</text>
+<rect x="959" y="348.5" width="277" height="55.5" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="971" y="373.25" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Evaluation</text>
+<text x="971" y="391.25" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">grouped AUROC, leakage ablation, gold</text>
+<rect x="945" y="428" width="305" height="142" rx="14" fill="#EDF1EF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="959" y="450" font-size="11.5" fill="#1D5C4C" font-weight="700" text-anchor="start">GRAPHRAG</text>
+<rect x="959" y="462.0" width="277" height="42.0" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="971" y="480.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Hybrid retrieval</text>
+<text x="971" y="498.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">dense + graph, rank fusion</text>
+<rect x="959" y="514.0" width="277" height="42.0" rx="9" fill="#FFFFFF" stroke="#2D7A66" stroke-width="1.2"/>
+<text x="971" y="532.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Answer writer</text>
+<text x="971" y="550.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">Gemini, fallback qwen3:8b</text>
+<rect x="945" y="580" width="305" height="142" rx="14" fill="#EDF1EF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="959" y="602" font-size="11.5" fill="#1D5C4C" font-weight="700" text-anchor="start">CONSTITUTION ASSESSMENT</text>
+<rect x="959" y="614.0" width="277" height="42.0" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="971" y="632.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Jivha and Nadi models</text>
+<text x="971" y="650.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">tongue, nail and pulse features</text>
+<rect x="959" y="666.0" width="277" height="42.0" rx="9" fill="#FFFFFF" stroke="#2D7A66" stroke-width="1.2"/>
+<text x="971" y="684.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Fusion</text>
+<text x="971" y="702.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">profile plus interaction risk</text>
+<rect x="1295" y="118" width="265" height="604" rx="14" fill="#EDF1EF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="1309" y="140" font-size="11.5" fill="#1D5C4C" font-weight="700" text-anchor="start">APPLICATION</text>
+<rect x="1309" y="152.0" width="237" height="66.5" rx="9" fill="#FFFFFF" stroke="#2D7A66" stroke-width="1.2"/>
+<text x="1321" y="182.25" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Check a pair</text>
+<text x="1321" y="200.25" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">score, evidence, chains</text>
+<rect x="1309" y="228.5" width="237" height="66.5" rx="9" fill="#FFFFFF" stroke="#2D7A66" stroke-width="1.2"/>
+<text x="1321" y="258.75" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Adjust a formulation</text>
+<text x="1321" y="276.75" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">suggested shares, risk</text>
+<rect x="1309" y="305.0" width="237" height="66.5" rx="9" fill="#FFFFFF" stroke="#2D7A66" stroke-width="1.2"/>
+<text x="1321" y="335.25" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Search the texts</text>
+<text x="1321" y="353.25" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">cited answers, sources</text>
+<rect x="1309" y="381.5" width="237" height="66.5" rx="9" fill="#FFFFFF" stroke="#2D7A66" stroke-width="1.2"/>
+<text x="1321" y="411.75" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Assess constitution</text>
+<text x="1321" y="429.75" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">Jivha and Nadi profile</text>
+<rect x="1309" y="460" width="237" height="50" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="1321" y="482.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Clinician review</text>
+<text x="1321" y="500.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">expert sign off on results</text>
+<rect x="1309" y="520" width="237" height="50" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="1321" y="542.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Citation checks</text>
+<text x="1321" y="560.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">valid ids, over-claim flags</text>
+<rect x="1309" y="580" width="237" height="50" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="1321" y="602.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Consent and access</text>
+<text x="1321" y="620.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">role based, private by default</text>
+<rect x="1309" y="640" width="237" height="66" rx="9" fill="#E4F1EC" stroke="#2D7A66" stroke-width="1.2"/>
+<text x="1321" y="670.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Not medical advice</text>
+<text x="1321" y="688.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">notice shown on every page</text>
+<rect x="40" y="732" width="1520" height="84" rx="14" fill="#EDF1EF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="54" y="754" font-size="11.5" fill="#1D5C4C" font-weight="700" text-anchor="start">REPORTS AND CHECKS</text>
+<rect x="54" y="758" width="285" height="48" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="66" y="779.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Result reports</text>
+<text x="66" y="797.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">one per experiment</text>
+<rect x="351" y="758" width="285" height="48" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="363" y="779.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Paper drafts</text>
+<text x="363" y="797.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">numbers filled from results</text>
+<rect x="648" y="758" width="285" height="48" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="660" y="779.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Claims test</text>
+<text x="660" y="797.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">text must match numbers</text>
+<rect x="945" y="758" width="285" height="48" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="957" y="779.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Automated tests</text>
+<text x="957" y="797.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">unit, app and design checks</text>
+<rect x="1242" y="758" width="285" height="48" rx="9" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="1254" y="779.0" font-size="13.5" fill="#1B2621" font-weight="600" text-anchor="start">Progress log</text>
+<text x="1254" y="797.0" font-size="11.5" fill="#56675F" font-weight="400" text-anchor="start">plain language record</text>
+<rect x="40" y="828" width="1520" height="56" rx="12" fill="#FFFFFF" stroke="#D5DDD9" stroke-width="1.2"/>
+<text x="58" y="851" font-size="12.5" fill="#1B2621" font-weight="400" text-anchor="start">Label source edges are masked so the model cannot read the answer.  Every score links back to herb, compound, enzyme, drug and the source of each link.</text>
+<text x="58" y="871" font-size="12.5" fill="#1B2621" font-weight="400" text-anchor="start">Formulations start from equal parts because source data has no proportions.  Every output is a research hypothesis for expert review.</text>
+<path d="M290 268.0 L335 268.0" stroke="#1D5C4C" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<path d="M585 268.0 L630 268.0" stroke="#1D5C4C" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<path d="M900 268.0 L945 268.0" stroke="#1D5C4C" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<path d="M1250 268.0 L1295 268.0" stroke="#1D5C4C" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<path d="M290 499.0 L335 499.0" stroke="#1D5C4C" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<path d="M585 499.0 L630 499.0" stroke="#1D5C4C" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<path d="M900 499.0 L945 499.0" stroke="#1D5C4C" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<path d="M1250 499.0 L1295 499.0" stroke="#1D5C4C" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<path d="M290 651.0 L335 651.0" stroke="#1D5C4C" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<path d="M585 651.0 L630 651.0" stroke="#1D5C4C" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<path d="M900 651.0 L945 651.0" stroke="#1D5C4C" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<path d="M1250 651.0 L1295 651.0" stroke="#1D5C4C" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<path d="M1098 418 L1098 428" stroke="#1D5C4C" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<path d="M1098 570 L1098 580" stroke="#1D5C4C" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+</svg>
